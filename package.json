@@ -1,0 +1,28 @@
+{
+  "name": "spectre-console-template",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spectre.Console .NET 10 CLI template (speccli)",
+  "scripts": {
+    "dev": "dotnet run --project src/SpecCli --",
+    "build": "dotnet build SpecCli.sln --configuration Release --no-restore",
+    "start": "dotnet run --project src/SpecCli --configuration Release --no-build --",
+    "type-check": "dotnet build SpecCli.sln --no-restore -p:TreatWarningsAsErrors=true",
+    "lint": "dotnet format SpecCli.sln --verify-no-changes --no-restore && npx prettier --check \"**/*.{json,md,mjs}\"",
+    "format": "dotnet format SpecCli.sln --no-restore && npx prettier --write \"**/*.{json,md,mjs}\"",
+    "test": "dotnet test SpecCli.sln --configuration Release --no-build",
+    "pack": "dotnet pack src/SpecCli/SpecCli.csproj --configuration Release --no-build -o ./nupkg",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.cs": "dotnet format --include",
+    "*.{json,md,mjs}": "prettier --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.0",
+    "@commitlint/config-conventional": "^19.8.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.0",
+    "prettier": "^3.5.3"
+  }
+}

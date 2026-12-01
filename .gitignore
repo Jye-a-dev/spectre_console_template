@@ -1,0 +1,24 @@
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local CLI config
+.specclirc
+appsettings.local.json
+
+# .NET build artifacts
+bin/
+obj/
+build/
+nupkg/
+*.user
+*.suo
+.vs/
+TestResults/
+coverage/
+
+# Node / Tooling
+node_modules/
+npm-debug.log*
